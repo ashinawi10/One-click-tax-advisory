@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign up — OneClick Tax Advisory</title>
+<meta name="description" content="Create your account to start your 7-day trial of OneClick Tax Advisory.">
+<style>
+  :root{
+    --brand:#0b57d0; --ink:#0f172a; --ink2:#475569; --bg:#ffffff; --bg2:#f8fafc;
+    --radius:14px; --shadow:0 10px 30px rgba(2,6,23,.08);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;}
+  .wrap{min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto;}
+  header{padding:16px 20px;border-bottom:1px solid rgba(2,6,23,.06);}
+  header .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em;}
+  main{display:grid;place-items:center;padding:24px;}
+  .card{width:100%;max-width:560px;background:#fff;border:1px solid rgba(2,6,23,.06);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 22px;}
+  h1{margin:0 0 6px;font-size:clamp(22px,3.4vw,28px);letter-spacing:-.01em;}
+  p.sub{margin:0 0 18px;color:var(--ink2)}
+  form{display:grid;gap:14px;margin-top:8px;}
+  .row{display:grid;gap:12px;}
+  @media(min-width:640px){ .row.two{grid-template-columns:1fr 1fr;} }
+  label{font-size:14px;color:var(--ink2);display:block;margin:0 0 6px;}
+  input{width:100%;padding:12px 12px;border-radius:12px;border:1px solid rgba(2,6,23,.15);background:#fff;font-size:16px;}
+  input:focus{outline:none;box-shadow:0 0 0 3px rgba(11,87,208,.20);border-color:#adc3f3;}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;align-items:center}
+  .btn{background:var(--brand);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;box-shadow:var(--shadow);}
+  .btn.secondary{background:#fff;color:var(--brand);border:1px solid rgba(2,6,23,.12);box-shadow:none;text-decoration:none;display:inline-flex;align-items:center}
+  small{color:#64748b}
+  footer{padding:20px;border-top:1px solid rgba(2,6,23,.06);color:#64748b;text-align:center}
+
+/* Enhanced registration page theme */
+header {
+  background:#0b1e3a;
+  color:#fff;
+}
+.card {
+  border-top: 4px solid #0b57d0;
+}
+button.btn {
+  background: #0b57d0;
+}
+button.btn:hover {
+  filter: brightness(1.1);
+}
+a.btn.secondary {
+  color: #0b57d0;
+  border-color: #0b57d0;
+}
+body {
+  background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">OneClick Tax Advisory</div>
+  </header>
+  <main>
+    <div class="card" role="form" aria-labelledby="signup-title">
+      <h1 id="signup-title">Create your account</h1>
+      <p class="sub">Start your 7‑day trial — no credit card required.</p>
+      <form onsubmit="event.preventDefault(); document.getElementById('thanks').hidden=false; this.hidden=true;">
+        <div class="row two">
+          <div>
+            <label for="first">First name</label>
+            <input id="first" name="first" autocomplete="given-name" required>
+          </div>
+          <div>
+            <label for="last">Last name</label>
+            <input id="last" name="last" autocomplete="family-name" required>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="company">Company</label>
+            <input id="company" name="company" autocomplete="organization">
+          </div>
+        </div>
+        <div class="row two">
+          <div>
+            <label for="email">Work email</label>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required>
+          </div>
+          <div>
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel">
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit" aria-label="Start trial now">Start 7‑day trial</button>
+          <a class="btn secondary" href="index.html">Back to site</a>
+        </div>
+        <small>By continuing, you agree to our Terms and acknowledge our Privacy Policy.</small>
+      </form>
+      <div id="thanks" hidden>
+        <h2>You're all set 🎉</h2>
+        <p class="sub">Thanks for signing up. We’ll email you next steps.</p>
+        <div class="actions">
+          <a class="btn secondary" href="index.html">Return to homepage</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer>
+    © OneClick Tax Advisory — All rights reserved.
+  </footer>
+</div>
+</body>
+</html>

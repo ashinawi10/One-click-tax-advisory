@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>OneClick Tax Advisory | Landing</title>
+  <meta name="description" content="All your tax solutions in one click — one platform for compliance, integrations, and a marketplace of trusted advisors." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b1020;
+      --fg: #0f1224;
+      --text: #0b1020;
+      --muted:#5b6275;
+      --brand:#2d6df6;
+      --brand-2:#7a5cff;
+      --accent:#00d4ff;
+      --surface:#ffffff;
+      --card:#f7f9ff;
+      --ok:#0bb07b;
+      --warning:#f59e0b;
+      --radius:14px;
+      --shadow:0 10px 30px rgba(20,30,70,.12);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0b1020;background:#f6f8ff;scroll-behavior:smooth}
+    a{color:var(--brand);text-decoration:none}
+    .container{width:min(1160px, 92vw);margin-inline:auto}
+    header.site{
+      position:sticky;top:0;z-index:20;
+      backdrop-filter:saturate(150%) blur(10px);
+      background:linear-gradient(90deg,rgba(255,255,255,.85),rgba(255,255,255,.85));
+      border-bottom:1px solid rgba(15,18,36,.08);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;gap:10px;align-items:center;font-weight:800;font-size:18px;letter-spacing:.2px}
+    .brand .logo{
+      width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+      background:conic-gradient(from 180deg at 50% 50%, var(--brand) 0 40%, var(--brand-2) 40% 75%, var(--accent) 75% 100%);
+      color:#fff;box-shadow:var(--shadow);
+      font-weight:900;
+    }
+    nav a{margin-left:22px;color:#20243a;font-weight:600}
+    .btn{
+      display:inline-flex;gap:10px;align-items:center;
+      background:linear-gradient(135deg,var(--brand),var(--brand-2));
+      color:#fff;border:0;padding:14px 18px;border-radius:12px;font-weight:700;
+      box-shadow:0 10px 22px rgba(45,109,246,.25);
+      transition:.2s transform ease,.2s box-shadow ease;
+    }
+    .btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(45,109,246,.32)}
+    .btn.ghost{background:transparent;color:var(--brand);box-shadow:none;border:2px solid rgba(45,109,246,.28)}
+    /* HERO */
+    .hero{
+      position:relative;overflow:hidden;
+      background: radial-gradient(1000px 600px at 80% -10%, rgba(122,92,255,.35), transparent 60%),
+                  radial-gradient(900px 500px at -10% 20%, rgba(0,212,255,.25), transparent 60%),
+                  linear-gradient(180deg,#ffffff 0%, #eef2ff 100%);
+      padding:72px 0 40px;
+      border-bottom:1px solid rgba(15,18,36,.08);
+    }
+    .hero-grid{display:grid;grid-template-columns: 1.15fr 1fr;gap:40px;align-items:center}
+    .kicker{font-weight:700;color:#445;letter-spacing:.15em;text-transform:uppercase;font-size:12px}
+    h1{font-size:clamp(36px,5.2vw,56px);line-height:1.05;margin:8px 0 10px}
+    .sub{font-size: clamp(16px,2.1vw,18px);color:#3a4058;max-width:58ch}
+    .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+    .card{
+      background:#fff;border-radius:16px;padding:18px;box-shadow:var(--shadow);border:1px solid rgba(15,18,36,.06)
+    }
+    .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+    .stat{background:var(--card);border-radius:14px;padding:16px;border:1px solid rgba(15,18,36,.06)}
+    .stat b{font-size:22px}
+    /* sections */
+    section{padding:72px 0}
+    h2{font-size: clamp(26px,3.4vw,36px);margin:0 0 12px}
+    p.lead{font-size:18px;color:#3a4058;max-width:75ch}
+    .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+    .feature{background:#fff;border:1px solid rgba(15,18,36,.06);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+    .feature h3{margin:8px 0 8px}
+    .icon{
+      width:40px;height:40px;border-radius:10px;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;font-weight:900
+    }
+    .value{background:linear-gradient(180deg,#f7f8ff,#ffffff)}
+    .stripe{background:linear-gradient(90deg, #f7f9ff 0%, #ffffff 40%, #f7f9ff 100%);border-top:1px solid rgba(15,18,36,.06);border-bottom:1px solid rgba(15,18,36,.06)}
+    /* marketplace */
+    .market{background:linear-gradient(180deg,#ffffff,#f4fbff)}
+    .avatars{display:flex;gap:12px;align-items:center;margin-top:10px}
+    .avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#e1e7ff,#fff);border:1px solid rgba(15,18,36,.08)}
+    /* testimonials */
+    .testi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+    .quote{background:#fff;border:1px solid rgba(15,18,36,.08);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+    .stars{color:#f5b301;font-size:18px}
+    /* faq */
+    details{background:#fff;border:1px solid rgba(15,18,36,.08);border-radius:14px;padding:16px;margin:10px 0}
+    details>summary{cursor:pointer;font-weight:600}
+    /* final cta */
+    .final-cta{background: radial-gradient(800px 400px at 10% 10%, rgba(45,109,246,.2), transparent 60%), radial-gradient(800px 400px at 90% 20%, rgba(122,92,255,.24), transparent 60%), linear-gradient(180deg,#ffffff,#eef4ff)}
+    .cta-card{display:grid;gap:14px;place-items:center;text-align:center;padding:36px;border-radius:18px;background:#fff;box-shadow:var(--shadow);border:1px solid rgba(15,18,36,.08)}
+    footer{padding:36px 0;color:#5b6275}
+    .footer-grid{display:grid;grid-template-columns:1.2fr repeat(3,1fr);gap:24px}
+    .tag{display:inline-block;padding:6px 10px;border-radius:999px;background:#eef2ff;color:#243b8a;font-weight:700;font-size:12px;border:1px solid rgba(36,59,138,.15)}
+    .badges{display:flex;gap:10px;flex-wrap:wrap}
+    @media (max-width: 900px){
+      .hero-grid,.grid-2,.grid-3,.testi,.footer-grid{grid-template-columns:1fr}
+      .nav{padding:12px 0}
+      .hero{padding:56px 0 28px}
+      .sub{max-width:unset}
+      .stats{grid-template-columns:1fr 1fr}
+      .cta-card{padding:24px}
+    }
+  
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+    .stat{background:#fff;border:1px solid rgba(15,18,36,.08);border-radius:14px;padding:16px;box-shadow:0 8px 22px rgba(15,18,36,.06);display:flex;align-items:center;gap:12px;min-height:84px}
+    .stat-icon{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-weight:900;color:#fff;flex:0 0 auto;
+      background:linear-gradient(135deg,#2d6df6,#7a5cff)}
+    .stat b{font-size:20px;line-height:1}
+    .stat small{color:#5b6275}
+    .stat .meta{display:flex;flex-direction:column}
+    .stat:focus-within, .stat:hover{transform:translateY(-2px);transition:.2s ease;box-shadow:0 10px 26px rgba(15,18,36,.10)}
+    @media (max-width: 900px){
+      .stats{grid-template-columns:1fr 1fr}
+    }
+
+/* Dark footer styling */
+footer {
+  background: #0b1e3a;
+  color: #e2e8f0;
+}
+footer a {
+  color: #93c5fd;
+}
+footer a:hover {
+  color: #bfdbfe;
+}
+</style>
+
+  <style>
+    /* ---- Cleaned Hero Stats ---- */
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+    .stat{
+      background:#fff;
+      border:1px solid rgba(15,18,36,.10);
+      border-radius:14px;
+      padding:16px;
+      box-shadow:0 6px 18px rgba(15,18,36,.06);
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      min-height:92px;
+      transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .stat-icon{
+      width:40px;height:40px;border-radius:10px;display:grid;place-items:center;
+      font-weight:900;color:#fff;flex:0 0 auto;
+      background:linear-gradient(135deg,#2d6df6,#7a5cff);
+      box-shadow:0 6px 14px rgba(45,109,246,.22);
+      font-size:18px;
+    }
+    .stat .meta{display:flex;flex-direction:column}
+    .stat .meta b{font-size:18px;line-height:1.1;margin:0 0 2px}
+    .stat .meta small{color:#5b6275;line-height:1.35;display:block}
+    @media (hover:hover){
+      .stat:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,18,36,.10);border-color:rgba(15,18,36,.14)}
+    }
+    .stat:focus-within{outline:2px solid #2d6df6;outline-offset:2px}
+    @media (max-width: 900px){
+      .stats{grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+      .stat{min-height:80px;padding:14px}
+      .stat .meta b{font-size:16px}
+      .stat-icon{width:36px;height:36px;font-size:16px}
+    }
+    @media (prefers-reduced-motion: reduce){
+      .stat{transition:none}
+    }
+  
+/* Dark footer styling */
+footer {
+  background: #0b1e3a;
+  color: #e2e8f0;
+}
+footer a {
+  color: #93c5fd;
+}
+footer a:hover {
+  color: #bfdbfe;
+}
+</style>
+
+  <style>
+    /* SVG icon polish for stats */
+    .stat-icon{display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,rgba(45,109,246,.12),rgba(122,92,255,.12));}
+    .stat .meta b{letter-spacing:.2px}
+  
+/* Dark footer styling */
+footer {
+  background: #0b1e3a;
+  color: #e2e8f0;
+}
+footer a {
+  color: #93c5fd;
+}
+footer a:hover {
+  color: #bfdbfe;
+}
+</style>
+
+  <style>
+    /* ----- Hero Stats Formatting Fixes (v23) ----- */
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:16px;
+      margin-top:28px;
+      align-items:stretch;           /* make all grid items stretch equally */
+    }
+    .stats > .stat{height:100%;}     /* equal-height cards */
+    .stat{
+      background:#fff;
+      border:1px solid rgba(15,18,36,.10);
+      border-radius:14px;
+      padding:16px;
+      box-shadow:0 6px 18px rgba(15,18,36,.06);
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+    }
+    .stat-icon{
+      width:40px;height:40px;border-radius:12px;
+      display:grid;place-items:center;flex:0 0 auto;
+      background:linear-gradient(135deg,rgba(45,109,246,.12),rgba(122,92,255,.12));
+      box-shadow:0 6px 14px rgba(45,109,246,.08);
+    }
+    .stat .meta{display:flex;flex-direction:column;flex:1;min-width:0}
+    .stat .meta b{
+      font-size:18px;line-height:1.1;margin:0 0 4px;letter-spacing:.2px;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    .stat .meta small{
+      color:#5b6275;line-height:1.35;display:block;
+      overflow-wrap:anywhere;word-break:break-word;
+    }
+    @media (max-width: 900px){
+      .stats{grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+      .stat{padding:14px}
+      .stat-icon{width:36px;height:36px}
+      .stat .meta b{font-size:16px}
+      .stat .meta small{font-size:12px}
+    }
+    @media (max-width: 520px){
+      .stats{grid-template-columns:1fr;gap:10px}
+      .stat{align-items:center}
+      .stat .meta b{font-size:16px}
+      .stat .meta small{font-size:12px}
+    }
+  
+/* Dark footer styling */
+footer {
+  background: #0b1e3a;
+  color: #e2e8f0;
+}
+footer a {
+  color: #93c5fd;
+}
+footer a:hover {
+  color: #bfdbfe;
+}
+</style>
+
+  <style>
+    /* --- Mobile model refinements (v24) --- */
+    @media (max-width: 430px){
+      .hero{padding:48px 0 24px}
+      .hero-grid{grid-template-columns:1fr !important; gap:18px}
+      .sub{font-size:16px}
+      .stats{grid-template-columns:1fr !important; gap:10px; margin-top:16px}
+      .stat{padding:12px; min-height:unset}
+      .stat-icon{width:34px;height:34px}
+      .stat .meta b{font-size:16px; white-space:normal}
+      .stat .meta small{font-size:12px}
+    }
+    @media (max-width: 390px){
+      .container{width:92vw}
+      .brand{font-size:16px}
+      nav a{margin-left:14px}
+      .btn{padding:12px 14px; border-radius:10px}
+    }
+    @media (max-width: 360px){
+      .btn{padding:10px 12px}
+      .stat{gap:10px}
+      .stat-icon{width:30px;height:30px}
+      .stat .meta b{font-size:15px}
+      .stat .meta small{font-size:11px}
+    }
+  
+/* Dark footer styling */
+footer {
+  background: #0b1e3a;
+  color: #e2e8f0;
+}
+footer a {
+  color: #93c5fd;
+}
+footer a:hover {
+  color: #bfdbfe;
+}
+</style>
+<style>
+/* Sticky mobile CTA (shows on <= 768px) */
+@media (max-width: 768px) {
+  .sticky-cta {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 9999;
+    background: #0b57d0;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 16px;
+    box-shadow: 0 -6px 20px rgba(0,0,0,.12);
+  }
+  .sticky-cta a {
+    background: #fff;
+    color: #0b57d0;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    display: inline-block;
+  }
+  body { padding-bottom: 64px; } /* Prevent content from being hidden behind the bar */
+}
+/* Accessible focus */
+a:focus, button:focus {
+  outline: 3px solid rgba(11,87,208,.6);
+  outline-offset: 3px;
+}
+/* Normalize icon sizing */
+.icon svg { width: 22px; height: 22px; display: block; }
+
+/* Dark footer styling */
+footer {
+  background: #0b1e3a;
+  color: #e2e8f0;
+}
+footer a {
+  color: #93c5fd;
+}
+footer a:hover {
+  color: #bfdbfe;
+}
+</style>
+
+<!-- Open Graph / Twitter -->
+<meta property="og:title" content="OneClick Tax Advisory — All your tax solutions in one click">
+<meta property="og:description" content="CIT, WHT, VAT & more — filings, integrations, and trusted advisors in one platform. Start your 7-day trial.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+/* Unified icon sizing */
+.icon{width:42px;height:42px;min-width:42px;min-height:42px;display:grid;place-items:center;border-radius:10px;
+  background:linear-gradient(135deg,rgba(45,109,246,.06),rgba(122,92,255,.06));}
+.icon svg{width:22px;height:22px;display:block}
+
+/* Dark footer styling */
+footer {
+  background: #0b1e3a;
+  color: #e2e8f0;
+}
+footer a {
+  color: #93c5fd;
+}
+footer a:hover {
+  color: #bfdbfe;
+}
+</style>
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "OneClick Tax Advisory",
+    "url": "https://example.com",
+    "logo": "https://example.com/logo.png",
+    "sameAs": []
+  }
+]
+</script>
+<style>
+/* RTL support */
+html
+html
+html
+html
+html /* keep icons aligned with text */
+
+@media (max-width: 768px){  }
+
+/* Dark footer styling */
+footer {
+  background: #0b1e3a;
+  color: #e2e8f0;
+}
+footer a {
+  color: #93c5fd;
+}
+footer a:hover {
+  color: #bfdbfe;
+}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+
+<style>
+/* Minimal hardening: no layout changes, just safety rails */
+html { -webkit-text-size-adjust: 100%; }
+html, body { width: 100%; overflow-x: hidden; }
+img, svg, iframe { max-width: 100%; height: auto; display: block; }
+/* Let grid/flex children shrink instead of forcing overflow */
+.hero, .features-grid, .cards, .container { min-width: 0; }
+.feature { grid-template-columns: 46px minmax(0,1fr); }
+</style>
+
+
+<style>
+/* ===== Desktop stats layout hardening (v9) ===== */
+/* Make the stats/cards grid scale cleanly on PCs without stacking awkwardly */
+.cards { display: grid; gap: 16px; }
+@media (min-width: 700px) and (max-width: 1023px) {
+  .cards { grid-template-columns: repeat(3, minmax(0,1fr)); }
+}
+@media (min-width: 1024px) {
+  .cards { grid-template-columns: repeat(4, minmax(0,1fr)); }
+}
+
+/* Ensure stat cards have consistent internal layout */
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-height: 110px;
+}
+
+/* Prevent numbers/labels from breaking vertically */
+.stat-card .value, .stat-card .label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* If there's a dedicated stats section wrapper, make sure it doesn't overflow */
+.stats, .stats-area, .hero-stats {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Basic fallback for headings within cards */
+.stat-card h3, .stat-card h4, .stat-card p { margin: 0; }
+</style>
+
+
+<style>
+/* ===== Hero stats hardening (v10) ===== */
+/* Identify common hero stats wrappers and normalize layout */
+.hero-stats, .stats-hero, .hero .stats, .hero .cards.stats, .hero .stat-row {
+  display: grid;
+  gap: 14px;
+}
+
+/* Small phones (iOS/Android portrait) — keep 1 or 2 columns for readability */
+@media (max-width: 560px) {
+  .hero-stats, .stats-hero, .hero .stats, .hero .cards.stats, .hero .stat-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tablets and small laptops */
+@media (min-width: 561px) and (max-width: 1023px) {
+  .hero-stats, .stats-hero, .hero .stats, .hero .cards.stats, .hero .stat-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Desktop / large screens — allow 3 columns to avoid overly wide stats */
+@media (min-width: 1024px) {
+  .hero-stats, .stats-hero, .hero .stats, .hero .cards.stats, .hero .stat-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Make each stat card resilient and prevent cramped content */
+.hero .stat-card, .hero-stats .stat-card, .stats-hero .stat-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-height: 110px;
+  padding: 16px;
+  border: 1px solid rgba(2,6,23,.06);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(2,6,23,.02);
+  min-width: 0; /* allow shrinking without overflow */
+}
+
+/* Prevent numbers/labels from squeezing or breaking vertically */
+.hero .stat-card .value,
+.hero-stats .stat-card .value,
+.stats-hero .stat-card .value {
+  font-size: clamp(18px, 2.4vw, 28px);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hero .stat-card .label,
+.hero-stats .stat-card .label,
+.stats-hero .stat-card .label {
+  color: #334155;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Safety rails to avoid horizontal scroll on any platform/orientation */
+.hero, .hero-stats, .stats-hero { min-width: 0; }
+html, body { overflow-x: hidden; }
+</style>
+
+
+<style>
+/* ===== Targeted Hero Stats Fix (v11) ===== */
+/* Use the real classes: `.hero .stats` contains multiple `.stat` cards */
+
+/* Base: allow natural stacking on small phones (keeps iOS good) */
+.hero .stats {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr;
+  align-items: stretch;
+  justify-items: stretch;
+  min-width: 0; /* prevent overflow */
+}
+
+/* Tablets / small laptops */
+@media (min-width: 641px) and (max-width: 1023px) {
+  .hero .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Desktops and large viewports */
+@media (min-width: 1024px) {
+  .hero .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Stat cards should not compress their inner content */
+.hero .stat {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr); /* left icon + flexible text */
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid rgba(2,6,23,.08);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(2,6,23,.03);
+  min-width: 0; /* allow to shrink without overflow */
+}
+
+/* Icon box keeps fixed width; SVG scales safely */
+.hero .stat .stat-icon { width: 46px; height: 46px; border-radius: 10px; display: grid; place-items: center; }
+.hero .stat .stat-icon svg { width: 22px; height: 22px; display: block; }
+
+/* Numbers and labels never stack vertically letter-by-letter */
+.hero .stat .value { font-size: clamp(18px, 2.2vw, 26px); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hero .stat .label { color: #334155; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Safety rails: container/hero never overflow horizontally */
+.hero, .hero .container { min-width: 0; }
+html, body { overflow-x: hidden; }
+</style>
+
+
+<style>
+/* ===== Hero Stats Inline-Override (v12) ===== */
+/* The stats container has inline grid styles; override them responsively */
+.hero .stats {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important;
+  align-items: stretch;
+  justify-items: stretch;
+  min-width: 0;
+}
+
+/* On very small phones, allow single column for readability */
+@media (max-width: 420px) {
+  .hero .stats { grid-template-columns: 1fr !important; }
+}
+
+/* Tight landscape heights shouldn't squeeze content */
+@media (orientation: landscape) and (max-height: 520px) {
+  .hero .stats { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) !important; }
+}
+
+/* Stat item internals: fixed icon + flexible text */
+.hero .stat {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid rgba(2,6,23,.08);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(2,6,23,.03);
+  min-width: 0;
+}
+
+.hero .stat .stat-icon { width: 46px; height: 46px; border-radius: 10px; display: grid; place-items: center; }
+.hero .stat .stat-icon svg { width: 20px; height: 20px; display: block; }
+
+/* Text never compresses letter-by-letter */
+.hero .stat .meta b { font-size: clamp(18px, 2.3vw, 24px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display:inline-block; }
+.hero .stat .meta small { color: #334155; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display:block; }
+</style>
+
+
+<style>
+/* ===== Hero Stats Readability Patch (v13) ===== */
+/* Let labels wrap naturally so full language shows on Android/iOS/PC */
+
+/* Values: keep on one line for punchy numbers */
+.hero .stat .meta b {
+  white-space: nowrap !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Labels: allow wrapping (2–3 lines max), prefer normal word breaks */
+.hero .stat .meta small {
+  white-space: normal !important;
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: auto;
+  line-height: 1.3;
+  max-height: calc(1.3em * 3);       /* visual cap to ~3 lines on most UAs */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+/* Slightly larger min width for stat cards so text breathes on desktop */
+@media (min-width: 1024px) {
+  .hero .stats { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) !important; }
+}
+
+/* Ensure icons don't crowd text on tight widths */
+.hero .stat { grid-template-columns: 40px minmax(0, 1fr); }
+.hero .stat .stat-icon { width: 40px; height: 40px; }
+.hero .stat .stat-icon svg { width: 18px; height: 18px; }
+</style>
+
+</head>
+<body>
+  <header class="site">
+    <div class="container nav">
+      <div class="brand"><span class="logo">✓</span> OneClick Tax Advisory</div>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#marketplace">Marketplace</a>
+        <a href="#whyus">Why Us</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn" href="register.html" aria-label="Open registration">Start Free Trial</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <span class="kicker">One platform. Zero hassle.</span>
+        <h1>All your tax solutions — in one click.</h1>
+        <p class="sub">Simplify your tax compliance, connect with trusted advisors, and manage everything from one smart platform — <b>handled compliant, faster, easier</b>.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="register.html" aria-label="Open registration">Get Started</a>
+          
+        </div>
+        
+        
+                  <div class="stats" role="list" aria-label="Key platform benefits" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px">
+            <div class="stat" role="listitem" aria-label="One click tax returns and filings">
+              <div class="stat-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d6df6"/><stop offset="1" stop-color="#7a5cff"/></linearGradient></defs>
+  <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" fill="url(#g1)"></path>
+</svg></div>
+              <div class="meta"><b>1-Click</b><small>One-click tax returns and filings</small></div>
+            </div>
+            <div class="stat" role="listitem" aria-label="High uptime and security">
+              <div class="stat-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d6df6"/><stop offset="1" stop-color="#7a5cff"/></linearGradient></defs>
+  <path d="M12 2l7 3v6c0 5-3.5 9.5-7 11-3.5-1.5-7-6-7-11V5l7-3z" fill="url(#g2)"></path>
+  <path d="M9 11l2 2 4-4" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg></div>
+              <div class="meta"><b>99.9%</b><small>Uptime &amp; security</small></div>
+            </div>
+            <div class="stat" role="listitem" aria-label="Fast onboarding">
+              <div class="stat-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d6df6"/><stop offset="1" stop-color="#7a5cff"/></linearGradient></defs>
+  <circle cx="12" cy="12" r="10" fill="url(#g3)"></circle>
+  <path d="M12 6v6l4 2" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg></div>
+              <div class="meta"><b>&lt;5 min</b><small>Get started in under 5 minutes</small></div>
+            </div>
+            <div class="stat" role="listitem" aria-label="Single control center">
+              <div class="stat-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d6df6"/><stop offset="1" stop-color="#7a5cff"/></linearGradient></defs>
+  <circle cx="12" cy="12" r="10" fill="url(#g4)"></circle>
+  <path d="M10 10l6-2-2 6-6 2 2-6z" fill="#ffffff" opacity="0.95"></path>
+</svg></div>
+              <div class="meta"><b>1 Center</b><small>Single control center to track all filings, deadlines, and advisor collaboration</small></div>
+            </div>
+          </div>
+            
+        </div>
+
+        
+      </div>
+      
+      
+      
+        
+        
+        
+      </div>
+    </div>
+  </section><section class="value" id="value">
+    <div class="container">
+      <h2>Tax compliance has never been this easy</h2>
+      <p class="lead">Our all‑in‑one platform unifies one‑click submissions, smart compliance tools, seamless system integrations, and a vetted marketplace of certified tax experts — so you can stay compliant and focused on growth.</p>
+      <div class="grid-3" style="margin-top:18px">
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+<defs>
+  <linearGradient id="brand_grad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#2d6df6"/>
+    <stop offset="1" stop-color="#7a5cff"/>
+  </linearGradient>
+</defs>
+
+  <circle cx="12" cy="12" r="10" fill="url(#brand_grad)"/>
+  <path d="M13.5 3L7.5 13h4l-1 8 6-10h-4z" fill="#fff"/>
+</svg></div>
+          <h3>One‑Click Submissions</h3>
+          <p>Automate returns and filings with guided flows, validations, and audit‑ready exports.</p>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+<defs>
+  <linearGradient id="brand_grad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#2d6df6"/>
+    <stop offset="1" stop-color="#7a5cff"/>
+  </linearGradient>
+</defs>
+
+  <path d="M12 3l6 2.6V12c0 4.3-3 6.8-6 8-3-1.2-6-3.7-6-8V5.6L12 3z" fill="url(#brand_grad)"/>
+  <path d="M9.5 12.5l2 2 4-4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="9" cy="10" r="1.4" fill="#fff"/>
+  <path d="M8.2 10a2.8 2.8 0 0 1 1.8-1.8" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
+</svg></div>
+          <h3>Smart Compliance Tools</h3>
+          <p>Real‑time dashboards, deadline tracking, reminders, and policy updates all in one view.</p>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+<defs>
+  <linearGradient id="brand_grad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#2d6df6"/>
+    <stop offset="1" stop-color="#7a5cff"/>
+  </linearGradient>
+</defs>
+
+  <circle cx="12" cy="12" r="10" fill="url(#brand_grad)"/>
+  <path d="M9 11l-2-2a2 2 0 1 1 2.8-2.8l2 2M15 13l2 2a2 2 0 1 1-2.8 2.8l-2-2" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <path d="M10 10l4 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+</svg></div>
+          <h3>System Integrations</h3>
+          <p>Connect your ERP/accounting stack (SAP, Oracle, Odoo, Zoho, QuickBooks) with zero fuss.</p>
+        </div>
+      </div>
+    </div>
+  
+  <!-- WHY US -->
+  <section class="market" id="marketplace">
+    <div class="container">
+      <h2>Connect with certified tax experts</h2>
+      <p class="lead">Post your needs, compare proposals, and collaborate in a secure workspace. From startups to enterprises, find the right expertise across the region and beyond.</p>
+      <div class="grid-3" style="margin-top:14px">
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+<defs>
+  <linearGradient id="brand_grad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#2d6df6"/>
+    <stop offset="1" stop-color="#7a5cff"/>
+  </linearGradient>
+</defs>
+
+  <circle cx="10" cy="10" r="6" fill="none" stroke="#fff" stroke-width="2.2"/>
+  <line x1="14.5" y1="14.5" x2="20" y2="20" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+</svg></div>
+          <h3>Discovery</h3>
+          <p>Create a brief and get matched automatically based on skills, location, and availability.</p>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+<defs>
+  <linearGradient id="brand_grad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#2d6df6"/>
+    <stop offset="1" stop-color="#7a5cff"/>
+  </linearGradient>
+</defs>
+
+  <circle cx="12" cy="12" r="10" fill="url(#brand_grad)"/>
+  <path d="M7 12l2.2 2.2a2.6 2.6 0 0 0 3.7 0L16 11" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M6 11l3-3a2.5 2.5 0 0 1 3.5 0l.5.5.5-.5a2.5 2.5 0 0 1 3.5 0l2 2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
+          <h3>Collaboration</h3>
+          <p>Chat, share files, and run checklists directly in the project room — nothing gets lost.</p>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+<defs>
+  <linearGradient id="brand_grad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#2d6df6"/>
+    <stop offset="1" stop-color="#7a5cff"/>
+  </linearGradient>
+</defs>
+
+  <circle cx="12" cy="12" r="10" fill="url(#brand_grad)"/>
+  <rect x="6.4" y="8" width="11.2" height="8" rx="1.6" fill="none" stroke="#fff" stroke-width="1.8"/>
+  <rect x="6.4" y="10" width="11.2" height="2.2" fill="#fff"/>
+</svg></div>
+          <h3>Payments</h3>
+          <p>Escrow and milestones ensure work quality and secure payouts for both sides.</p>
+        </div>
+      </div>
+      </div>
+      <div style="margin-top:16px">
+        
+      </div>
+    </div>
+  </section><section class="value" id="testimonials">
+    <div class="container">
+      <h2>Trusted by businesses across the region</h2>
+      <div class="testi" style="margin-top:14px">
+        <div class="quote">
+          <div class="stars">★★★★★</div>
+          <p>“The one‑click filing shaved days off our month‑end. Exactly what finance teams need.”</p>
+          <small>Finance Director — Retail</small>
+        </div>
+        <div class="quote">
+          <div class="stars">★★★★★</div>
+          <p>“We connected with a VAT specialist in minutes and closed a complex case in a week.”</p>
+          <small>CEO — Tech Startup</small>
+        </div>
+        <div class="quote">
+          <div class="stars">★★★★★</div>
+          <p>“Integration with our ERP was seamless. The dashboards keep us audit‑ready 24/7.”</p>
+          <small>Group Controller — Logistics</small>
+        </div>
+      </div>
+    </div>
+  </section><section id="whyus" class="value">
+    <div class="container">
+      <h2>Why choose OneClick Tax Advisory?</h2>
+      <p class="lead">We combine enterprise-grade security with regional tax expertise and a marketplace of vetted advisors — all wrapped in a delightful, one-click experience.</p>
+      <div class="grid-3" style="margin-top:18px">
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+<defs>
+  <linearGradient id="brand_grad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#2d6df6"/>
+    <stop offset="1" stop-color="#7a5cff"/>
+  </linearGradient>
+</defs>
+
+  <path d="M12 3l7 3v6c0 5-3.8 7.6-7 9-3.2-1.4-7-4-7-9V6l7-3z" fill="url(#brand_grad)"/>
+  <path d="M9.5 12.5l2 2 4-4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
+          <h3>Security first</h3>
+          <p>SOC-2 aligned controls, encryption in transit & at rest, role-based access, and SSO.</p>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+<defs>
+  <linearGradient id="brand_grad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#2d6df6"/>
+    <stop offset="1" stop-color="#7a5cff"/>
+  </linearGradient>
+</defs>
+
+  <circle cx="12" cy="12" r="10" fill="url(#brand_grad)"/>
+  <path d="M7 9h10v8H7z" fill="none" stroke="#fff" stroke-width="1.8"/>
+  <path d="M9 7h6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M9 13l2 2 4-4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
+          <h3>Compliance by design</h3>
+          <p>Policy updates, validations, and audit trails built into every workflow.</p>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+<defs>
+  <linearGradient id="brand_grad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#2d6df6"/>
+    <stop offset="1" stop-color="#7a5cff"/>
+  </linearGradient>
+</defs>
+
+  <path d="M12 3c-3.3 0-6 2.6-6 5.9C6 13 12 21 12 21s6-8 6-12.1C18 5.6 15.3 3 12 3z" fill="url(#brand_grad)"/>
+  <circle cx="12" cy="9" r="2.6" fill="#fff"/>
+</svg></div>
+          <h3>Regional expertise</h3>
+          <p>Access certified advisors with local knowledge in VAT, corporate, and international tax.</p>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+<defs>
+  <linearGradient id="brand_grad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#2d6df6"/>
+    <stop offset="1" stop-color="#7a5cff"/>
+  </linearGradient>
+</defs>
+
+  <circle cx="12" cy="12" r="10" fill="url(#brand_grad)"/>
+  <path d="M13.5 3L7.5 13h4l-1 8 6-10h-4z" fill="#fff"/>
+</svg></div>
+          <h3>Speed to value</h3>
+          <p>Set up in minutes, not months — with prebuilt templates and guided flows.</p>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+<defs>
+  <linearGradient id="brand_grad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#2d6df6"/>
+    <stop offset="1" stop-color="#7a5cff"/>
+  </linearGradient>
+</defs>
+
+  <circle cx="12" cy="12" r="10" fill="url(#brand_grad)"/>
+  <path d="M7 12l2.2 2.2a2.6 2.6 0 0 0 3.7 0L16 11" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M6 11l3-3a2.5 2.5 0 0 1 3.5 0l.5.5.5-.5a2.5 2.5 0 0 1 3.5 0l2 2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
+          <h3>Trusted marketplace</h3>
+          <p>Vetted profiles, verified credentials, ratings, and escrow-backed milestones.</p>
+        </div>
+        </div>
+    </div>
+  </section><section class="stripe" id="features">
+    <div class="container">
+      <h2>Explore our core services</h2>
+      <div class="grid-2" style="margin-top:12px">
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+<defs>
+  <linearGradient id="brand_grad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#2d6df6"/>
+    <stop offset="1" stop-color="#7a5cff"/>
+  </linearGradient>
+</defs>
+
+  <circle cx="12" cy="12" r="10" fill="url(#brand_grad)"/>
+  <path d="M7 9h10v8H7z" fill="none" stroke="#fff" stroke-width="1.8"/>
+  <path d="M9 7h6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M9 13l2 2 4-4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
+          <h3>Compliance Suite</h3>
+          <p>End-to-end corporate income tax, withholding tax, VAT filings, and more — with automated data checks and audit trails.</p>
+          <ul>
+            <li>Pre‑built templates per tax type</li>
+            <li>Auto‑calculate and validate entries</li>
+            <li>Export evidence bundles in one click</li>
+          </ul>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+<defs>
+  <linearGradient id="brand_grad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#2d6df6"/>
+    <stop offset="1" stop-color="#7a5cff"/>
+  </linearGradient>
+</defs>
+
+  <circle cx="12" cy="12" r="10" fill="url(#brand_grad)"/>
+  <path d="M9 11l-2-2a2 2 0 1 1 2.8-2.8l2 2M15 13l2 2a2 2 0 1 1-2.8 2.8l-2-2" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <path d="M10 10l4 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+</svg></div>
+          <h3>Integrations Hub</h3>
+          <p>Secure connectors to your finance systems with field mapping and scheduled syncs.</p>
+          <ul>
+            <li>ERP & accounting integrations</li>
+            <li>CSV/API imports and webhooks</li>
+            <li>Role‑based access & SSO</li>
+          </ul>
+        </div>
+        <div class="feature">
+  <div class="icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+<defs>
+  <linearGradient id="brand_grad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#2d6df6"/>
+    <stop offset="1" stop-color="#7a5cff"/>
+  </linearGradient>
+</defs>
+
+  <circle cx="12" cy="12" r="10" fill="url(#brand_grad)"/>
+  <path d="M7 12l2.2 2.2a2.6 2.6 0 0 0 3.7 0L16 11" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M6 11l3-3a2.5 2.5 0 0 1 3.5 0l.5.5.5-.5a2.5 2.5 0 0 1 3.5 0l2 2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
+  <h3>Advisory & Marketplace</h3>
+  <p>Expert advisory services paired with a trusted marketplace to match you with the right tax professionals for your business.</p>
+  <ul style="margin:10px 0 0; padding-left:18px">
+    <li>Find and engage vetted advisors</li>
+    <li>Collaborate directly within the platform</li>
+    <li>Compare proposals and select the best fit</li>
+  </ul>
+</div>
+        
+      </div>
+    </div>
+  </section><section id="faq" class="stripe">
+    <div class="container">
+      <h2>Frequently asked questions</h2>
+      <details open>
+        <summary>Is the free trial really free?</summary>
+        <p>Yes — no credit card required. You get full access to core features so you can experience one‑click compliance before upgrading.</p>
+      </details>
+      <details>
+        <summary>Which ERPs and tools can I connect?</summary>
+        <p>We support major ERPs and accounting systems (SAP, Oracle, Odoo, Zoho, QuickBooks) in addition to CSV/API connectors.</p>
+      </details>
+      <details>
+        <summary>Are advisors vetted?</summary>
+        <p>Every advisor is verified for credentials and experience. Client ratings and history are visible on profiles.</p>
+      </details>
+    </div>
+  </section><section id="start" class="final-cta">
+    <div class="container">
+      <div class="cta-card">
+        <h2>Experience one‑click tax compliance — for free</h2>
+        <p class="lead">Start your 7‑day free trial today and see how effortless tax management can be. No credit card required.</p>
+        <a class="btn" href="register.html" aria-label="Open registration">Start Free Trial</a>
+        <small style="color:#5b6275">Cancel anytime • Role‑based access • SOC‑2 aligned</small>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="brand"><span class="logo">✓</span> OneClick Tax Advisory</div>
+        <p style="margin-top:8px">All your tax solutions in one click — compliance, integrations, and expert advice in a single platform.</p>
+      </div>
+      <div>
+        <b>Product</b><br>
+        <a href="#features">Features</a><br>
+        <a href="#marketplace">Marketplace</a><br>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div>
+        <b>Company</b><br>
+        <a href="#">About</a><br>
+        <a href="#">Careers</a><br>
+        <a href="#">Contact</a>
+      </div>
+      <div>
+        <b>Legal</b><br>
+        <a href="#">Privacy</a><br>
+        <a href="#">Terms</a><br>
+        <a href="#">Security</a>
+      </div>
+    </div>
+    <div class="container" style="margin-top:16px;color:#7a8196">© 2025 OneClick Tax Advisory. All rights reserved.</div>
+  </footer>
+
+<div class="sticky-cta" role="region" aria-label="Mobile call to action">
+  <span>Ready to get compliant?</span>
+  <a href="register.html" aria-label="Start your 7-day trial (mobile)">Start your 7-day trial</a>
+</div>
+
+
+<script>
+(function(){
+  var btn = document.createElement('button');
+  btn.className = 'rtl-toggle';
+  btn.setAttribute('aria-label', 'Toggle Arabic layout (RTL)');
+  btn.textContent = 'عربي / English';
+  btn.onclick = function(){
+    var el = document.documentElement;
+    if(el.classList.contains('rtl')){
+      el.classList.remove('rtl');
+      el.removeAttribute('dir');
+    }else{
+      el.classList.add('rtl');
+      el.setAttribute('dir','rtl');
+    }
+  };
+  document.addEventListener('DOMContentLoaded', function(){
+    document.body.appendChild(btn);
+  });
+})();
+</script>
+
+</body>
+</html>
